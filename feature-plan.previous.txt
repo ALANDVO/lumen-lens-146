@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "current_feature": "model_config_validation",
+  "features": [
+    {
+      "id": "model_config_validation",
+      "title": "Model Configuration Placeholder Detection and Prevention",
+      "status": "done",
+      "acceptance": [
+        "Fresh install with stock .env template cannot start an engagement with a placeholder model; user is guided to configure a real model",
+        "Existing .env with stock placeholder lines is detected at runtime and excluded/prompted, without breaking real configurations",
+        "Tests cover stock template, per-provider placeholders, real config, preflight, and existing-env upgrade"
+      ],
+      "implementation": [
+        "lumen_lens/model_config.py - Model configuration validator with placeholder detection",
+        "lumen_lens/__init__.py - Package initialization",
+        "lumen_lens/cli.py - CLI entry point with config validation"
+      ],
+      "tests": [
+        "tests/test_model_config.py - Test suite for model configuration validation (20 tests passing)"
+      ]
+    }
+  ]
+}
